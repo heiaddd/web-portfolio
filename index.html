@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio Benedictus Adrian</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/coolvetica-2">
+  <link rel="preload" href="background.svg" as="image" fetchpriority="high">
+  <link rel="preload" href="01.svg" as="image" fetchpriority="high">
+
+<style>
+    html {
+        scroll-behavior: smooth;
+        width: 100%;
+    }
+    body {
+        background-color: #dcdcdc;
+        background-image: url('background.svg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+        overflow-x: hidden;
+        width: 100%;
+        max-width: 100vw;
+        overscroll-behavior-x: contain;
+        min-height: 100vh;
+        font-family: 'Coolvetica Rg', 'Coolvetica', Arial, sans-serif;
+    }
+    body.splash-active {
+        overflow: hidden;
+    }
+    .splash-screen {
+        position: fixed;
+        inset: 0;
+        background: #dcdcdc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        z-index: 2000;
+        transition: opacity .7s ease, visibility .7s ease;
+    }
+    .splash-screen.hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+    .splash-content {
+        max-width: min(1100px, 90vw);
+        text-align: left;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: splashFadeUp .9s ease forwards .15s;
+    }
+    .splash-content h1 {
+        font-size: clamp(40px, 8vw, 120px);
+        font-weight: 800;
+        margin-bottom: 1rem;
+    }
+    .splash-content p {
+        font-size: clamp(16px, 2vw, 26px);
+        line-height: 1.7;
+        max-width: min(900px, 88vw);
+    }
+    @keyframes splashFadeUp {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    #home {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        background: transparent;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+    }
+    #home .container {
+        position: relative;
+        z-index: 1;
+    }
+    #home .home-text {
+        max-width: 600px;
+    }
+    .home-figure {
+        position: absolute;
+        right: clamp(0px, 6vw, 120px);
+        bottom: 0;
+        height: clamp(560px, 85vh, 940px);
+        width: auto;
+        pointer-events: none;
+        user-select: none;
+        z-index: 0;
+        max-width: clamp(520px, 60vw, 1200px);
+        object-fit: contain;
+    }
+    @media (max-width: 991.98px) {
+        #home {
+            text-align: center;
+            padding-top: 2.5rem;
+            padding-bottom: clamp(360px, 65vw, 520px);
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+        #home .home-text {
+            margin-inline: auto;
+        }
+        .home-figure {
+            position: relative;
+            display: block;
+            margin: 1.5rem auto 0;
+            height: auto;
+            width: min(420px, 100%);
+            max-width: 90vw;
+            right: auto;
+            left: auto;
+            bottom: auto;
+            min-width: 0;
+            flex: 0 1 auto;
+        }
+    }
+    @media (max-width: 575.98px) {
+        #home {
+            padding-top: 1.5rem;
+            padding-bottom: 1rem;
+            overflow: hidden;
+        }
+        .home-figure {
+            margin-top: 1rem;
+            width: min(360px, 100%);
+            height: auto;
+            min-width: 0;
+        }
+    }
+    section {
+        scroll-margin-top: 50px;
+    }
+    /* Portfolio carousel */
+    .portfolio-wrap { padding-block: 2rem; }
+    .pc-header { margin: .25rem 0 1rem; }
+    .pc-title { font-weight: 700; margin: 0; }
+    .pc-controls .btn { width: 38px; height: 38px; line-height: 1; padding: 0; display:inline-flex; align-items:center; justify-content:center; }
+    .pc-viewport { overflow: hidden; width: 100%; }
+    .pc-track { display: flex; gap: 0; transition: transform .35s ease; will-change: transform; }
+    .pc-item { flex: 0 0 calc(100% / 3); padding: .5rem; }
+    .pc-item img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); background:#eee; transition: transform .25s ease, box-shadow .25s ease; }
+    .pc-item:hover img { transform: scale(1.03); box-shadow: 0 6px 20px rgba(0,0,0,.16); }
+    .pc-viewport { cursor: grab; }
+    .pc-viewport.dragging { cursor: grabbing; }
+    .pc-track.dragging { transition: none !important; }
+    .pc-viewport.dragging .pc-item img { transform: none !important; box-shadow: 0 2px 8px rgba(0,0,0,.08) !important; }
+    .pc-item img { user-select: none; -webkit-user-drag: none; }
+    .portfolio-video-block { text-align: center; }
+    .portfolio-video-player { max-width: 960px; margin: 0 auto; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 35px rgba(0,0,0,.15); background: #000; }
+    .portfolio-video-player video { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+    /* Fixed-size portfolio modal; image fits inside */
+    .portfolio-modal .modal-dialog { max-width: 900px; width: calc(100% - 2rem); }
+    .portfolio-modal .modal-body { padding: 1rem 1rem; }
+    .portfolio-modal .pm-media { width: 100%; height: min(70vh, 600px); display: flex; align-items: center; justify-content: center; background: #0e0e0e; border-radius: .5rem; }
+    .portfolio-modal .pm-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: transparent; box-shadow: none; border-radius: .5rem; }
+    @media (max-width: 991.98px) { .pc-item { flex-basis: 50%; } }
+    @media (max-width: 575.98px) { .pc-item { flex-basis: 100%; } }
+    /* Navbar hover + active styles */
+    .navbar-dark .navbar-nav .nav-item,
+    .navbar-dark .navbar-nav .nav-link {
+        transition: background-color .2s ease, color .2s ease;
+    }
+    .navbar-dark .navbar-nav .nav-item { border-radius: .375rem; margin: 0 .125rem; }
+    .navbar-dark .navbar-nav .nav-link { color:#ffffff !important; padding: .5rem .85rem; display:block; }
+    .navbar-dark .navbar-nav .nav-item:hover,
+    .navbar-dark .navbar-nav .nav-item.active { background: #ffffff; }
+    .navbar-dark .navbar-nav .nav-item:hover .nav-link,
+    .navbar-dark .navbar-nav .nav-item.active .nav-link { color: #000000 !important; }
+    .navbar-dark .navbar-nav .nav-link:focus-visible { outline: 2px solid rgba(255,255,255,.6); outline-offset: 2px; }
+    .navbar.sticky-top { position: sticky; top: 0; z-index: 1050; width: 100%; }
+    .page-wrapper {
+        overflow-x: hidden;
+        width: 100%;
+        position: relative;
+    }
+    
+    #about h2 {
+      font-size: 2rem;
+    }
+    #about ul li {
+      font-size: 0.95rem;
+    }
+    #about a:hover {
+      text-decoration: underline;
+    }
+    #about hr {
+      border-color: rgba(0, 0, 0, 0.1);
+    }
+    @media (max-width: 768px) {
+      #about {
+        text-align: center;
+      }
+      #about img {
+        max-width: 80%;
+        margin-bottom: 20px;
+      }
+      #about ul {
+        columns: 1;
+      }
+      .traits-column {
+        margin-top: 1.5rem !important;
+      }
+    }
+        /* Efek hover untuk ikon sosmed */
+    .social-link:hover {
+      transform: scale(1.2);
+      opacity: 0.9;
+    }
+
+    /* Responsif */
+    @media (max-width: 768px) {
+      #social h2 {
+        font-size: 1.6rem;
+      }
+      #social p {
+        font-size: 0.95rem;
+      }
+    }
+</style>
+</head>
+
+<body class="splash-active">
+
+<div id="splash" class="splash-screen">
+  <div class="splash-content" data-aos="none">
+    <h1>Adrian Visual Archive</h1>
+    <p>“Adrian Visual Archive is a curated collection of Adrian’s artistic explorations showcasing his growth, style, and creative identity through a series of visual works. It serves as a personal gallery where each piece reflects his perspective, technique, and evolving artistic voice.”</p>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top mb-3">
+    <div class="container-fluid">
+
+    <a class="navbar-brand d-flex align-items-center" href="#home">
+        <img src="profile01.jpg" 
+            width="32" height="32" 
+            class="rounded-circle mx-3 " alt="Profile">
+        Adrian
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#portfolio">Portofolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#social">Connect</a></li>
+
+        </ul>
+    </div>
+
+    </div>
+</nav>
+
+<div class="page-wrapper">
+
+<!-- SECTION HOME -->
+<section id="home" class="py-5">
+  <div class="container">
+    <div class="home-text" data-aos="fade-right" data-aos-easing="ease-in">
+      <h1 class="fw-bold mb-3">Hi, I'm<br>Benedictus Adrian Nelham</h1>
+      <p class="mb-3">
+        My name is Adrian, I'm an undergraduate Visual Communication Design student at Bina Nusantara University.
+      </p>
+      <p class="mb-4">I really like drawing.</p>
+    </div>
+  </div>
+  <img src="01.svg" class="home-figure" alt="Adrian Illustration" fetchpriority="high" decoding="async" data-aos="zoom-in" data-aos-duration="1000" data-aos-easing="ease-in">
+</section>
+
+<!-- SECTION ABOUT -->
+<section id="about" class="container py-5" style="min-height: 100vh;">
+  <div class="row align-items-center g-5">
+
+    <!-- FOTO -->
+    <div class="col-lg-4 text-center" data-aos="fade-right">
+      <img src="profile02.jpg" alt="Adrian Photo"
+        class="img-fluid shadow-lg" loading="lazy" decoding="async" fetchpriority="low"
+        style="border-radius: 20px; max-width: 100%; height: auto; object-fit: cover;">
+    </div>
+
+    <!-- TEKS -->
+    <div class="col-lg-8" data-aos="fade-up">
+      <h2 class="fw-bold mb-3">Graphic Designer</h2>
+      <p style="line-height: 1.7;">
+        Hi, I'm Adrian! I've loved drawing since I was a kid — and over time, I discovered
+        that I really enjoy illustrating living creatures and bringing ideas to life through design.
+      </p>
+
+      <hr class="my-4" style="opacity: 0.2;">
+
+      <div class="row gy-4">
+
+        <!-- EXPERIENCE -->
+        <div class="col-md-6">
+          <h5 class="fw-bold text-uppercase mb-3" style="padding-bottom:4px;border-bottom:3px solid #000;">Experience</h5>
+          <ul class="mb-0" style="line-height: 1.8; list-style-type: disc; padding-left: 1.25rem;">
+            <li>2nd Winner English Speech Contest (2017)</li>
+            <li>TeachCast with Oxford Course (2020)</li>
+            <li>Merry Bianca Life Camp – Assistant Coach (2022)</li>
+            <li>Freshman Partner – BINUS University (2024–2025)</li>
+          </ul>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="col-md-6">
+          <h5 class="fw-bold text-uppercase mb-3" style="padding-bottom:4px;border-bottom:3px solid #000;">Education</h5>
+          <ul class="list-unstyled mb-0" style="line-height: 1.8;">
+            <li><strong>2020 – 2023</strong><br>SMA Putra Nirmala Cirebon<br><span class="text-muted">Social</span></li>
+            <li class="mt-3"><strong>2023 – Present</strong><br>BINA NUSANTARA University<br><span class="text-muted">Visual Communication Design</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <hr class="my-4" style="opacity: 0.1;">
+
+      <div class="row gy-4 align-items-start mt-2">
+
+        <!-- SKILLS -->
+        <div class="col-md-6" style="margin-top: -15px;">
+          <h5 class="fw-bold text-uppercase mb-3" style="padding-bottom:4px;border-bottom:3px solid #000;">Skills</h5>
+          <ul class="list-unstyled mb-0" style="columns: 2; line-height: 1.8;">
+            <li>Graphic Design</li>
+            <li>Photography</li>
+            <li>Video Editing</li>
+            <li>Photo Editing</li>
+            <li>Communication</li>
+            <li>Social Media</li>
+            <li>Digital Illustration</li>
+            <li>Manual Illustration</li>
+          </ul>
+        </div>
+
+        <!-- TRAITS -->
+        <div class="col-md-6 traits-column" style="margin-top: -15px;">
+          <h5 class="fw-bold text-uppercase mb-3" style="padding-bottom:4px;border-bottom:3px solid #000;">Traits</h5>
+          <ul class="list-unstyled mb-0" style="line-height: 1.8;">
+            <li>Easy Going</li>
+            <li>Cheerful</li>
+            <li>Patient</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <style>
+
+  </style>
+</section>
+
+
+
+
+<!-- SECTION PORTFOLIO -->
+<section id="portfolio" class="container-fluid py-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold" data-aos="fade-up">Portfolio</h2>
+      <p class="mb-0" style="max-width:760px; margin:0 auto;" data-aos="fade-up" data-aos-delay="100">
+        Here are some of my recent and favorite works. I do digital illustrations,
+        manual illustrations, photography, and poster design for assignments and fun.
+      </p>
+    </div>
+
+    <!-- Digital illustration-->
+    <div class="portfolio-wrap" data-aos="fade-up">
+      <div class="d-flex justify-content-between align-items-center pc-header">
+        <h3 class="pc-title">Digital Illustration</h3>
+        <div class="pc-controls">
+          <button class="btn btn-light rounded-circle pc-prev" aria-label="Previous">&#8249;</button>
+          <button class="btn btn-light rounded-circle pc-next ms-2" aria-label="Next">&#8250;</button>
+        </div>
+      </div>
+      <div class="pc-viewport">
+        <div class="pc-track">
+          <div class="pc-item"><img src="digital_illustration/01.png" alt="Xenomorph & Facehugger" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="digital_illustration/02.png" alt="Demogorgon" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="digital_illustration/03.png" alt="Godzilla VS Kong" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="digital_illustration/04.png" alt="Monster Among Us" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="digital_illustration/05.png" alt="Artificial Intelligence x Ancient Egypt Concept Art" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="digital_illustration/06.png" alt="Item 6" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="digital_illustration/07.png" alt="Deep Sea Squid" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="digital_illustration/08.png" alt="Item 8" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="digital_illustration/09.jpg" alt="Isometric Design" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="digital_illustration/10.png" alt="UFO Invasion" loading="lazy" decoding="async" fetchpriority="low"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manual Illustration-->
+    <div class="portfolio-wrap" data-aos="fade-up">
+      <div class="d-flex justify-content-between align-items-center pc-header">
+        <h3 class="pc-title">Manual Illustration</h3>
+        <div class="pc-controls">
+          <button class="btn btn-light rounded-circle pc-prev" aria-label="Previous">&#8249;</button>
+          <button class="btn btn-light rounded-circle pc-next ms-2" aria-label="Next">&#8250;</button>
+        </div>
+      </div>
+      <div class="pc-viewport">
+        <div class="pc-track">
+          <div class="pc-item"><img src="manual_illustration/01.jpg" alt="Hybrid Concept: Crocodile x Bat x Peacock" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="manual_illustration/02.jpg" alt="Hybrid Concept Sketches" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="manual_illustration/03.jpg" alt="Hybrid Concept: Giraffe x Monitor Lizard x Pelican" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="manual_illustration/04.jpg" alt="Giraffe" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="manual_illustration/05.jpg" alt="Final Concept Art: Hybrid Animal (Giraffe x Monitor Lizard x Pelican)" loading="lazy" decoding="async" fetchpriority="low"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photography -->
+    <div class="portfolio-wrap" data-aos="fade-up">
+      <div class="d-flex justify-content-between align-items-center pc-header">
+        <h3 class="pc-title">Photography</h3>
+        <div class="pc-controls">
+          <button class="btn btn-light rounded-circle pc-prev" aria-label="Previous">&#8249;</button>
+          <button class="btn btn-light rounded-circle pc-next ms-2" aria-label="Next">&#8250;</button>
+        </div>
+      </div>
+      <div class="pc-viewport">
+        <div class="pc-track">
+          <div class="pc-item"><img src="photography/01.jpg" alt="Gundam Barbatos" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="photography/02.jpg" alt="Gundam Barbatos" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="photography/03.jpg" alt="Gundam Barbatos" loading="lazy" decoding="async" fetchpriority="low"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Poster Design -->
+    <div class="portfolio-wrap" data-aos="fade-up">
+      <div class="d-flex justify-content-between align-items-center pc-header">
+        <h3 class="pc-title">Poster Design</h3>
+        <div class="pc-controls">
+          <button class="btn btn-light rounded-circle pc-prev" aria-label="Previous">&#8249;</button>
+          <button class="btn btn-light rounded-circle pc-next ms-2" aria-label="Next">&#8250;</button>
+        </div>
+      </div>
+    <div class="pc-viewport">
+      <div class="pc-track">
+          <div class="pc-item"><img src="poster_design/01.png" alt="Godzilla VS Kong Movie Poster" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="poster_design/02.png" alt="TYFEST BINUS 2024" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="pc-item"><img src="poster_design/03.jpg" alt="TYPOGRAPHY POSTER" loading="lazy" decoding="async" fetchpriority="low"></div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Video showcase -->
+    <div class="portfolio-wrap" data-aos="fade-up">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="portfolio-video-block">
+            <h3 class="pc-title mb-3 text-center">Motion Graphic Video</h3>
+            <div class="ratio ratio-16x9 portfolio-video-player">
+              <video id="portfolioVideo" controls loop muted preload="none" playsinline poster="01.png" data-auto-play="true">
+                <source data-src="motion_graphic.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Portfolio Modal -->
+<div class="modal fade portfolio-modal" id="portfolioModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="pm-title">Portfolio Item</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="pm-media mb-3">
+          <img id="pm-image" src="" alt=""/>
+        </div>
+        <p id="pm-desc" class="mb-0 text-muted"></p>
+      </div>
+    </div>
+  </div>
+  </div>
+
+
+<!-- SECTION SOCIAL -->
+<!-- SECTION SOCIAL -->
+<section id="social" class="py-5 text-center" style="background: #111; color: #fff; min-height: 100vh; display: flex; align-items: center;">
+  <div class="container" style="max-width: 700px;">
+    <h2 class="mb-3" data-aos="fade-up" style="font-weight: 700; letter-spacing: 1px; font-size: 2rem;">
+      SOSIAL MEDIA GUE
+    </h2>
+
+    <p class="mb-5 text-light" data-aos="fade-up" data-aos-delay="100" style="font-size: 1rem; line-height: 1.6;">
+      Mau lihat keseharian gue atau ngintip karya terbaru?  
+      Yuk mampir ke sosial media gue di bawah ini — feel free to connect!
+    </p>
+
+    <!-- Social Icons -->
+    <div class="d-flex justify-content-center flex-wrap gap-4 mt-4" data-aos="zoom-in" data-aos-delay="200">
+      <a href="https://www.instagram.com/adrian00264?igsh=MWZicGJpbGtoMnllaQ%3D%3D" target="_blank" class="social-link" 
+         style="color:#E1306C; transition: transform 0.3s, color 0.3s;">
+        <i class="fab fa-instagram fa-3x"></i>
+      </a>
+
+      <a href="https://www.tiktok.com/@heiaddd._?_r=1&_t=ZS-91N3rgWLx9W" target="_blank" class="social-link" 
+         style="color:#fff; transition: transform 0.3s, color 0.3s;">
+        <i class="fab fa-tiktok fa-3x"></i>
+      </a>
+
+      <a href="https://youtube.com/@adriankotak?si=zk-ZTTC60Sdg3Igk" target="_blank" class="social-link" 
+         style="color:#FF0000; transition: transform 0.3s, color 0.3s;">
+        <i class="fab fa-youtube fa-3x"></i>
+      </a>
+
+      <a href="https://wa.me/+6281395475367" target="_blank" class="social-link" 
+         style="color:#25D366; transition: transform 0.3s, color 0.3s;">
+        <i class="fab fa-whatsapp fa-3x"></i>
+      </a>
+    </div>
+  </div>
+
+  <style>
+
+  </style>
+</section>
+
+
+<!-- FOOTER SOCIAL -->
+<footer class="py-4" style="background:#1a1a1a; color:white;">
+  <div class="container d-flex flex-column align-items-center">
+    <p class="mt-2" style="font-size:14px; margin:0;">@ 2025 Adrian | All Rights Reserved</p>
+  </div>
+</footer>
+
+</div>
+
+<!-- AOS (Animate On Scroll) -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  window.__initAOS = function() {
+    if (!window.AOS || window.__aosInitialized) return;
+    window.AOS.init({ duration: 800, easing: 'ease-in', once: true });
+    window.__aosInitialized = true;
+  };
+</script>
+
+<!-- Active nav highlighting on scroll -->
+<script>
+(function() {
+  const links = Array.from(document.querySelectorAll('.navbar .nav-link[href^="#"]'));
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!links.length || !sections.length) return;
+
+  const setActive = (id) => {
+    links.forEach(a => {
+      const isActive = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', isActive);
+      const li = a.closest('.nav-item');
+      if (li) li.classList.toggle('active', isActive);
+      if (isActive) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  };
+
+  const getNavHeight = () => {
+    const nav = document.querySelector('.navbar');
+    return nav ? nav.offsetHeight : 0;
+  };
+
+  const sectionOffsets = () => sections.map(sec => ({
+    id: sec.id,
+    top: sec.offsetTop
+  }));
+
+  let cachedOffsets = sectionOffsets();
+  window.addEventListener('resize', () => {
+    cachedOffsets = sectionOffsets();
+    updateActive();
+  });
+
+  let isManual = false;
+  let manualTimer;
+  let ticking = false;
+
+  const updateActive = () => {
+    if (isManual) return;
+    const navH = getNavHeight();
+    const scrollY = window.scrollY || window.pageYOffset;
+    const offsetLine = scrollY + navH + 24;
+    let current = cachedOffsets[0];
+    cachedOffsets.forEach(sec => {
+      if (sec.top <= offsetLine) current = sec;
+    });
+
+    // Handle near-bottom case to ensure last section is selected
+    const scrolledToBottom = (window.innerHeight + scrollY) >= (document.body.offsetHeight - 2);
+    if (scrolledToBottom) current = cachedOffsets[cachedOffsets.length - 1];
+
+    if (current) setActive(current.id);
+  };
+
+  const onScroll = () => {
+    if (isManual || ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      updateActive();
+      ticking = false;
+    });
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  updateActive();
+
+  // Initial state
+  if (location.hash && document.querySelector(location.hash)) {
+    setActive(location.hash.slice(1));
+  } else if (sections[0]) {
+    setActive(sections[0].id);
+  }
+
+  // Smooth scroll and temporary manual lock to prevent flicker
+  links.forEach(a => a.addEventListener('click', (e) => {
+    const id = (a.getAttribute('href') || '#').slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    isManual = true;
+    clearTimeout(manualTimer);
+    setActive(id);
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { history.replaceState(null, '', '#' + id); } catch {}
+    manualTimer = setTimeout(() => {
+      isManual = false;
+      updateActive();
+    }, 700);
+  }));
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Portfolio carousel script (looping, 3 per view, drag/swipe + modal) -->
+<script>
+(function(){
+  // Suppress click when a drag/swipe just happened
+  let suppressClickUntil = 0;
+  function initCarousel(root){
+    const track = root.querySelector('.pc-track');
+    const viewport = root.querySelector('.pc-viewport');
+    const prev = root.querySelector('.pc-prev');
+    const next = root.querySelector('.pc-next');
+    if(!track || !prev || !next) return;
+    let animating = false;
+
+    const itemWidth = () => {
+      const it = track.querySelector('.pc-item');
+      return it ? it.getBoundingClientRect().width : 0;
+    };
+
+    function slide(dir){
+      if(animating) return; animating = true;
+      const w = itemWidth(); if(!w) { animating = false; return; }
+      if(dir === 1){
+        track.style.transition = 'transform .35s ease';
+        track.style.transform = `translateX(${-w}px)`;
+        track.addEventListener('transitionend', onEnd, {once:true});
+        function onEnd(){
+          track.appendChild(track.firstElementChild);
+          track.style.transition = 'none';
+          track.style.transform = 'translateX(0)';
+          requestAnimationFrame(()=>{ animating = false; });
+        }
+      } else {
+        track.style.transition = 'none';
+        track.insertBefore(track.lastElementChild, track.firstElementChild);
+        track.style.transform = `translateX(${-w}px)`;
+        requestAnimationFrame(()=>{
+          track.style.transition = 'transform .35s ease';
+          track.style.transform = 'translateX(0)';
+          track.addEventListener('transitionend', ()=>{ animating = false; }, {once:true});
+        });
+      }
+    }
+
+    prev.addEventListener('click', ()=> slide(-1));
+    next.addEventListener('click', ()=> slide(1));
+
+    // Drag / swipe support
+    let startX = 0, startY = 0, dx = 0, dy = 0, dragging = false, moved = false;
+    function onDown(clientX, clientY){
+      if(animating) return;
+      dragging = true; moved = false; startX = clientX; startY = clientY ?? 0; dx = 0; dy = 0;
+      viewport.classList.add('dragging');
+      track.classList.add('dragging');
+      track.style.transition = 'none';
+    }
+    function onMove(clientX, clientY){
+      if(!dragging) return;
+      dx = clientX - startX; dy = (clientY ?? 0) - startY;
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+      track.style.transform = `translateX(${dx}px)`;
+    }
+    function onUp(){
+      if(!dragging) return; dragging = false; viewport.classList.remove('dragging'); track.classList.remove('dragging');
+      const w = itemWidth(); const threshold = Math.max(40, w/5);
+      if (moved) { suppressClickUntil = Date.now() + 350; }
+      if(dx < -threshold){
+        // swipe left -> next
+        const start = dx; track.style.transition = 'transform .35s ease';
+        track.style.transform = `translateX(${-w}px)`;
+        track.addEventListener('transitionend', ()=>{
+          track.appendChild(track.firstElementChild);
+          track.style.transition = 'none'; track.style.transform = 'translateX(0)';
+        }, {once:true});
+      } else if(dx > threshold){
+        // swipe right -> prev
+        track.style.transition = 'none';
+        track.insertBefore(track.lastElementChild, track.firstElementChild);
+        track.style.transform = `translateX(${dx - w}px)`;
+        requestAnimationFrame(()=>{
+          track.style.transition = 'transform .35s ease';
+          track.style.transform = 'translateX(0)';
+        });
+      } else {
+        track.style.transition = 'transform .2s ease';
+        track.style.transform = 'translateX(0)';
+      }
+    }
+
+    // Mouse
+    viewport.addEventListener('mousedown', (e)=> onDown(e.clientX, e.clientY));
+    window.addEventListener('mousemove', (e)=> onMove(e.clientX, e.clientY));
+    window.addEventListener('mouseup', onUp);
+    // Touch
+    viewport.addEventListener('touchstart', (e)=> { if(e.touches[0]) onDown(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
+    window.addEventListener('touchmove', (e)=> { if(e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
+    window.addEventListener('touchend', onUp);
+
+    // Keyboard access when controls focused
+    [prev, next].forEach(btn=>{
+      btn.addEventListener('keydown', (e)=>{
+        if(e.key==='ArrowLeft') slide(-1);
+        if(e.key==='ArrowRight') slide(1);
+      });
+    });
+
+    // Reflow on resize to avoid jump
+    window.addEventListener('resize', ()=>{
+      track.style.transition = 'none';
+      track.style.transform = 'translateX(0)';
+    });
+  }
+
+  document.querySelectorAll('.portfolio-wrap').forEach(initCarousel);
+
+  // Modal handling for portfolio items
+  const modalEl = document.getElementById('portfolioModal');
+  if (modalEl) {
+    const bsModal = new bootstrap.Modal(modalEl);
+    const elTitle = modalEl.querySelector('#pm-title');
+    const elImg = modalEl.querySelector('#pm-image');
+    const elDesc = modalEl.querySelector('#pm-desc');
+    document.addEventListener('click', (e)=>{
+      if (Date.now() < suppressClickUntil) return; // ignore click after drag/scroll
+      const img = e.target.closest('.pc-item img');
+      if(!img) return;
+      const title = img.getAttribute('data-title') || img.alt || 'Portfolio Item';
+      const desc = img.getAttribute('data-desc') || '';
+      const large = img.getAttribute('data-large') || img.src;
+      if(elTitle) elTitle.textContent = title;
+      if(elImg) { elImg.src = large; elImg.alt = title; }
+      if(elDesc) elDesc.textContent = desc;
+      bsModal.show();
+    });
+  }
+})();
+</script>
+
+<!-- Splash screen handling -->
+<script>
+(function(){
+  const splash = document.getElementById('splash');
+  if (!splash) return;
+  let dismissed = false;
+  let timer;
+
+  const hide = () => {
+    if (dismissed) return;
+    dismissed = true;
+    splash.classList.add('hide');
+    document.body.classList.remove('splash-active');
+    if (typeof window.__initAOS === 'function') window.__initAOS();
+    window.removeEventListener('pointerdown', hide);
+    window.removeEventListener('keydown', hide);
+    window.clearTimeout(timer);
+  };
+
+  const scheduleHide = () => {
+    timer = window.setTimeout(hide, 2200);
+  };
+
+  window.addEventListener('load', scheduleHide);
+  window.addEventListener('pointerdown', hide);
+  window.addEventListener('keydown', hide);
+})();
+</script>
+
+<!-- Lazy start + looping for portfolio video -->
+<script>
+(function(){
+  const video = document.getElementById('portfolioVideo');
+  if (!video) return;
+  const source = video.querySelector('source[data-src]');
+  let isLoaded = false;
+
+  const loadVideo = () => {
+    if (isLoaded) return;
+    if (source && source.dataset.src) {
+      source.src = source.dataset.src;
+      source.removeAttribute('data-src');
+      source.setAttribute('fetchpriority', 'high');
+    }
+    video.preload = 'auto';
+    video.load();
+    isLoaded = true;
+  };
+
+  const tryPlay = () => {
+    const playPromise = video.play();
+    if (playPromise && playPromise.catch) {
+      const resume = () => {
+        video.play().catch(() => {});
+        window.removeEventListener('pointerdown', resume);
+        window.removeEventListener('touchstart', resume);
+      };
+      playPromise.catch(() => {
+        window.addEventListener('pointerdown', resume, { once: true });
+        window.addEventListener('touchstart', resume, { once: true });
+      });
+    }
+  };
+
+  const startVideo = () => {
+    loadVideo();
+    const begin = () => {
+      video.loop = true;
+      video.muted = true;
+      tryPlay();
+    };
+    if (video.readyState >= 3) begin();
+    else video.addEventListener('canplay', begin, { once: true });
+  };
+
+  const observeTarget = document.getElementById('portfolio') || video;
+  const observer = ('IntersectionObserver' in window) && observeTarget
+    ? new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting || entry.intersectionRatio > 0) {
+            startVideo();
+            obs.disconnect();
+          }
+        });
+      }, { rootMargin: '150px 0px -10% 0px' })
+    : null;
+
+  if (observer) observer.observe(observeTarget);
+  else startVideo(); // fallback for older browsers
+
+  video.addEventListener('ended', () => {
+    video.currentTime = 0;
+    tryPlay();
+  });
+})();
+</script>
+</body>
+</html>
